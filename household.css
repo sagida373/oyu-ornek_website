@@ -1,0 +1,171 @@
+/* ===== ФИКСИРОВАННЫЙ ФОН ===== */
+.bg-fixed {
+  position: fixed;
+  inset: 0;
+  background: url("assets/bg-3.png") center / cover no-repeat;
+  z-index: -1;
+}
+
+/* ===== КНОПКА АРТҚА ===== */
+.back-btn {
+  position: fixed;
+  top: 24px;
+  left: 24px;
+  z-index: 10;
+
+  font-family: 'Haipapikuseru', monospace;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-decoration: none;
+
+  padding: 8px 14px;
+  border: 1px solid currentColor;
+
+  color: oklab(88.88% -0.0327 0.14496 / 1);
+  background: transparent;
+}
+
+.back-btn:hover {
+  opacity: 0.75;
+}
+
+/* ===== СЦЕНА (СКРОЛЛ) ===== */
+.scene {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+}
+
+.content {
+  max-width: 1200px;      /* ← расширяем */
+  margin: 0 auto;
+  padding: 0 48px 120px;  /* боковые отступы */
+}
+
+
+/* ===== ЗАГОЛОВОК ===== */
+.title {
+  font-family: 'Haipapikuseru', monospace;
+  font-size: clamp(26px, 4vw, 44px);
+  letter-spacing: 1.5px;
+
+  text-align: center;
+  margin: 64px 0 40px;   /* сверху — ДЫШАЩЕ */
+  
+  color: oklab(88.88% -0.0327 0.14496 / 1);
+}
+
+
+.text p {
+  font-family: 'Haipapikuseru', monospace;
+  font-size: clamp(13px, 1.4vw, 18px);
+
+  line-height: 1.55;        /* 🔥 меньше и гармонично */
+  letter-spacing: 0.7px;   /* чуть спокойнее */
+
+  margin-bottom: 12px;     /* компактнее между абзацами */
+
+  color:oklab(34.363% 0.00739 0.07012);
+}
+
+.text p:last-child {
+  margin-bottom: 0;
+}
+
+.bg-fixed {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+}
+
+.scene__bg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.image-row {
+  margin-top: 32px;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.image-row img {
+  width: 100%;
+  height: 280px;
+
+  object-fit: cover;
+  border-radius: 6px;
+
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+.info-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr; /* ✅ правое окно меньше выпирает */
+  gap: 40px;
+  margin-top: 32px;
+}
+
+.image-column {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.image-column img {
+  width: 100%;
+  height: 220px;
+
+  object-fit: cover;
+  border-radius: 6px;
+
+  box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+}
+.text {
+  background: rgba(255, 252, 245, 0.9);
+
+  padding: 14px 16px;   /* ≈ 5 мм */
+  border-radius: 4px;
+box-sizing: border-box;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+}
+
+@media (max-width: 768px) {
+  .info-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .image-column img {
+    height: 240px;
+  }
+}
+/* текст-окошко под household-1 и household-2 */
+.left-note{
+  width: 100%;
+  grid-column: 1 / -1;     /* растянуть на ширину 2 картинок */
+  margin-top: 16px;
+}
+.info-layout > .text {
+  align-self: start;
+}
+.image-row--bottom {
+  margin-top: 16px;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.image-row--bottom img {
+  width: 100%;
+  height: 220px;
+
+  object-fit: cover;
+  border-radius: 6px;
+
+  box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+}
+.text--wide {
+  width: 100%;
+  margin-top: 32px;
+}

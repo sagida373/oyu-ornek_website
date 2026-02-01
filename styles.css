@@ -1,0 +1,109 @@
+@font-face {
+  font-family: 'Haipapikuseru';
+  src: url('fonts/HaipapikuseruRehyper-Regular.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+
+/* ===== RESET ===== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+}
+
+body {
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  overflow: hidden; /* убираем скролл */
+}
+
+/* ===== SCENE ===== */
+.scene {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ===== BACKGROUND ===== */
+.bg-link {
+  position: absolute;
+  inset: 0;
+  display: block;
+  z-index: 1;
+}
+
+.scene__bg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* растягиваем красиво */
+  display: block;
+}
+
+/* ===== YURT (image inside wrapper) ===== */
+.yurt {
+  width: clamp(180px, 20vw, 340px);
+  display: block;
+  margin: 0 auto;
+}
+
+/* ===== NO CLICK HIGHLIGHT ===== */
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a:focus,
+a:focus-visible {
+  outline: none;
+}
+
+.title-hint {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(6px);
+  padding: 12px 20px;
+  border-radius: 18px;
+
+  font-size: 20px;
+  font-weight: 500;
+  color: #111;
+
+  pointer-events: none; /* чтобы не мешала клику */
+}
+.yurt-wrapper {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -45%);
+  z-index: 2;
+
+  text-decoration: none;
+  text-align: center;
+}
+
+.yurt-text {
+  margin-top: 40px;
+
+  font-family: 'Haipapikuseru', monospace;
+  font-size: clamp(14px, 2vw, 20px);
+
+  color: #FFD700; /* жёлтый */
+  letter-spacing: 1px;
+
+  text-shadow:
+    1px 1px 0 #000,
+    2px 2px 0 #000; /* лёгкий пиксельный эффект */
+
+  pointer-events: none; /* текст не кликабельный */
+}

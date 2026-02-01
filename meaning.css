@@ -1,0 +1,383 @@
+@font-face {
+  font-family: 'Haipapikuseru';
+  src: url('fonts/HaipapikuseruRehyper-Regular.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+/* ===== RESET ===== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  overflow-y: auto;
+  overflow-x: hidden;
+  min-height: 100%;
+  background: transparent;
+}
+
+/* ===== SCENE ===== */
+.scene {
+  position: relative;
+  min-height: 100vh;
+}
+
+/* ===== FIXED BACKGROUND ===== */
+.scene__bg{
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* ===== CONTENT WRAPPER ===== */
+.panel{
+  position: relative;
+  z-index: 2;
+
+  width: min(1400px, 96vw);
+  margin: clamp(24px, 6vh, 70px) auto;
+  padding: clamp(12px, 2vw, 24px);
+
+  background: transparent;
+}
+
+/* ===== TITLE ===== */
+.title{
+  font-family: 'Haipapikuseru', monospace;
+  font-size: clamp(18px, 2.4vw, 30px);
+  letter-spacing: 1px;
+  text-align: center;
+  margin-bottom: 16px;
+
+  position: relative;
+  top: -30px;
+
+  color: oklab(88.88% -0.0327 0.14496 / 0.999);
+}
+
+/* ===== LAYOUT ===== */
+.layout{
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: clamp(14px, 2vw, 26px);
+  align-items: start;
+}
+
+/* Текст слева, картинки справа */
+.layout--reverse{
+  grid-template-columns: 1.15fr 1fr;
+}
+
+/* ===== TEXT BLOCK ===== */
+.text{
+  padding: clamp(14px, 2vw, 20px);
+  border-radius: 18px;
+
+  background: rgba(20, 56, 82, 0.671);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+}
+
+.text p{
+  font-family: 'Haipapikuseru', monospace;
+  font-size: clamp(12px, 1.35vw, 18px);
+  line-height: 1.75;
+  letter-spacing: 0.1px;
+  margin-bottom: 14px;
+
+  color: oklab(88.88% -0.0327 0.14496 / 0.999);
+}
+
+/* ===== IMAGES (ORIGINAL SIZE) ===== */
+.images{
+  display: flex;
+  flex-direction: column;
+  gap: clamp(12px, 1.6vw, 18px);
+  align-items: center; /* чтобы оригинальный размер выглядел аккуратно по центру */
+}
+
+/* ключевой момент: НЕ растягиваем как в history */
+.img{
+  width: auto;        /* сохраняем оригинальную ширину */
+  max-width: 100%;    /* но если экран маленький — ужмётся */
+  height: auto;       /* сохраняем оригинальную высоту */
+  object-fit: contain;
+
+  border-radius: 18px;
+  background: rgba(255,255,255,0.18);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+  outline: 6px solid rgba(255,255,255,0.18);
+  outline-offset: -6px;
+
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* ===== BACK LINK ===== */
+.back{
+  display: inline-block;
+  margin: 14px auto 0;
+  text-decoration: none;
+
+  font-family: 'Haipapikuseru', monospace;
+  font-size: clamp(14px, 1.8vw, 20px);
+  color: oklab(33.911% 0.12477 0.05758 / 0.999);
+
+  padding: 8px 14px;
+  border-radius: 12px;
+
+  background: rgba(255,255,255,0.55);
+  text-shadow: 1px 1px 0 rgba(255,255,255,0.6);
+  transition: transform 120ms ease, opacity 120ms ease;
+}
+
+.back:hover{ transform: translateY(-1px); opacity: 0.92; }
+
+a { -webkit-tap-highlight-color: transparent; }
+a:focus, a:focus-visible { outline: none; }
+
+/* ===== MOBILE ===== */
+@media (max-width: 820px){
+  .layout{ grid-template-columns: 1fr; }
+  .images{ align-items: flex-start; }
+}
+/* Правая колонка: фото + подпись идут строго сверху вниз */
+.images{
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start; /* чтобы текст начинался ровно от левого края фото */
+}
+
+/* правая колонка: всё по центру и ровно */
+.images{
+  display: flex;
+  flex-direction: column;
+  align-items: center;   /* чтобы desc был по центру под картинкой */
+}
+
+/* большая картинка */
+.big-img{
+  display: block;
+}
+
+.desc{
+  margin-top: 14px;
+  width: 100%;
+  max-width: 560px;
+  padding: 16px 18px;     /* чуть больше воздуха внутри */
+  border-radius: 18px;
+
+  color: oklab(0% 0 0 / 0.999);
+}
+
+/* шрифт + расстояния */
+.desc,
+.desc p{
+  font-family: 'Haipapikuseru', monospace;
+  line-height: 1.7;      /* расстояние между строками */
+  letter-spacing: 0.3px; /* лёгкий разнос букв */
+}
+
+.desc p{
+  margin-bottom: 12px;   /* расстояние между абзацами */
+}
+
+.desc p:last-child{
+  margin-bottom: 0;
+}
+/* ===== FLIP CARD ===== */
+.flip-card{
+  perspective: 1200px;
+}
+
+.flip-inner{
+  position: relative;
+  transition: transform 0.8s ease;
+  transform-style: preserve-3d;
+}
+
+/* переворот */
+.flip-card:hover .flip-inner{
+  transform: rotateY(180deg);
+}
+
+/* обе стороны */
+.flip-front,
+.flip-back{
+  backface-visibility: hidden;
+  border-radius: 18px;
+}
+
+/* лицевая сторона */
+.flip-front img{
+  display: block;
+}
+
+/* обратная сторона */
+.flip-back{
+  position: absolute;
+  inset: 0;
+
+  padding: 18px 20px;
+  border-radius: 18px;
+
+  background: rgba(20, 82, 29, 0.625);
+  backdrop-filter: blur(6px);
+
+  transform: rotateY(180deg);
+
+  font-family: 'Haipapikuseru', monospace;
+  font-size: clamp(12px, 1.2vw, 18px);
+  line-height: 1.7;
+  letter-spacing: 0.3px;
+
+  color: oklab(88.88% -0.0327 0.14496 / 0.999);
+  overflow-y: auto;
+}
+/* правый столбец: элементы идут один под другим */
+.images{
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  align-items: center;
+}
+
+/* flip-карта занимает размер картинки */
+.flip-card{
+  perspective: 1200px;
+  width: fit-content;
+  max-width: 100%;
+}
+
+.flip-inner{
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.8s ease;
+}
+
+/* переворот по наведению (на телефоне обычно срабатывает по тапу) */
+.flip-card.is-flipped .flip-inner{
+  transform: rotateY(180deg);
+}
+
+.flip-card{
+  cursor: pointer;
+}
+
+/* стороны */
+.flip-front, .flip-back{
+  backface-visibility: hidden;
+  border-radius: 18px;
+}
+
+/* обратная сторона = поверх картинки */
+.flip-back{
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg);
+
+  padding: 18px 20px;
+  border-radius: 18px;
+
+  background: rgba(57, 82, 20, 0.85);
+  backdrop-filter: blur(6px);
+
+  font-family: 'Haipapikuseru', monospace;
+  font-size: clamp(12px, 1.2vw, 18px);
+  line-height: 1.7;
+  letter-spacing: 0.3px;
+  color: oklab(88.88% -0.0327 0.14496 / 0.999);
+
+  overflow-y: auto; /* если текста много */
+}
+
+.flip-back p{ margin-bottom: 10px; }
+.flip-back p:last-child{ margin-bottom: 0; }
+.flip-card:active{
+  transform: scale(0.99);
+}
+
+/* флип-картинка внутри текстового блока слева */
+.flip-in-text{
+  margin-top: 16px;
+  width: 100%;
+  max-width: 100%;
+  perspective: 1200px;
+  cursor: pointer;
+}
+
+/* картинка подстраивается под ширину текстового блока */
+.img-in-text{
+  width: 100%;
+  height: auto;
+}
+
+/* базовая механика флипа */
+.flip-in-text .flip-inner{
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.8s ease;
+}
+
+/* переворот по клику (класс добавляет JS) */
+.flip-in-text.is-flipped .flip-inner{
+  transform: rotateY(180deg);
+}
+
+.flip-in-text .flip-front,
+.flip-in-text .flip-back{
+  backface-visibility: hidden;
+  border-radius: 18px;
+}
+
+/* задняя сторона поверх картинки */
+.flip-in-text .flip-back{
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg);
+
+  padding: 16px 18px;
+  background: rgba(105, 32, 32, 0.85);
+  backdrop-filter: blur(6px);
+
+  font-family: 'Haipapikuseru', monospace;
+  font-size: clamp(12px, 1.2vw, 18px);
+  line-height: 1.7;
+  letter-spacing: 0.8px;
+  color: oklab(88.88% -0.0327 0.14496 / 0.999);
+
+  overflow-y: auto;
+}
+
+.flip-in-text .flip-back p{ margin-bottom: 10px; }
+.flip-in-text .flip-back p:last-child{ margin-bottom: 0; }
+
+/* мәтін картинкалардың жалғасы ретінде */
+.images-text{
+  margin-top: 18px;
+  padding: 16px 18px;
+  border-radius: 18px;
+
+  background: rgba(20, 56, 82, 0.55);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+
+  font-family: 'Haipapikuseru', monospace;
+  font-size: clamp(12px, 1.2vw, 18px);
+  line-height: 1.75;
+  letter-spacing: 0.3px;
+
+  color: oklab(88.88% -0.0327 0.14496 / 0.999);
+}
+
+.images-text p{
+  margin-bottom: 12px;
+}
+
+.images-text p:last-child{
+  margin-bottom: 0;
+}
